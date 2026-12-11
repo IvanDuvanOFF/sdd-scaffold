@@ -13,8 +13,7 @@ updates, roles and workflow.
 
 Implementation is in progress: native role files and coordinator rules are not
 complete yet. Before applying the scaffold to a project, verify that the preview
-contains the Codex layout described below. Track implementation in
-[CODEX-001](docs/specs/CODEX-001.md); the [skill](skills/sdd-scaffold/SKILL.md)
+contains the Codex layout described below. The [skill](skills/sdd-scaffold/SKILL.md)
 and [scaffold files](skills/sdd-scaffold/assets/scaffold/) are maintained in this branch.
 
 ## Workflow: user approval at every stage

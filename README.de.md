@@ -13,8 +13,7 @@ Installation, Aktualisierung, Rollen und Arbeitsablauf dieser Version.
 
 Die Implementierung läuft: Native Rollendateien und Koordinatorregeln sind noch
 nicht vollständig umgesetzt. Prüfen Sie vor der Anwendung im Projekt, ob die
-Vorschau die unten beschriebene Codex-Struktur enthält. Den Stand dokumentiert
-[CODEX-001](docs/specs/CODEX-001.md). Der [Skill](skills/sdd-scaffold/SKILL.md)
+Vorschau die unten beschriebene Codex-Struktur enthält. Der [Skill](skills/sdd-scaffold/SKILL.md)
 und die [Vorlagendateien](skills/sdd-scaffold/assets/scaffold/) werden in diesem Branch gepflegt.
 
 ## Ablauf: Nutzerfreigabe für jede Phase
