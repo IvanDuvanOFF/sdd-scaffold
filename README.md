@@ -26,10 +26,11 @@ See the [skill instructions](skills/sdd-scaffold/SKILL.md) and the
 
 ### As a plugin (recommended)
 
-In Claude Code:
+In Claude Code, add the marketplace from the `claude` branch and install the plugin.
+The [marketplace documentation](https://code.claude.com/docs/en/plugins/install#add-a-marketplace) explains how to select a branch with `#ref`.
 
 ```text
-/plugin marketplace add IvanDuvanOFF/sdd-scaffold
+/plugin marketplace add IvanDuvanOFF/sdd-scaffold#claude
 /plugin install sdd-scaffold@sdd-scaffold
 ```
 
@@ -43,7 +44,7 @@ user skills directory, `~/.claude/skills/sdd-scaffold` (all projects), or into
 a project's `.claude/skills/sdd-scaffold` (that project only):
 
 ```bash
-git clone https://github.com/IvanDuvanOFF/sdd-scaffold.git
+git clone --branch claude --single-branch https://github.com/IvanDuvanOFF/sdd-scaffold.git
 ```
 
 ```bash
@@ -118,8 +119,7 @@ human-document language in every assignment.
 
 ## Environment capabilities
 
-Unlike the Markdown-only roles of the Codex version, `.claude/agents/` files are
-real Claude Code runtime configuration: they register subagents and apply the
+Claude Code registers subagents from `.claude/agents/` and applies each role's
 model, effort, and tool list. Path boundaries in assignments are still
 instructions; Claude Code permissions and the sandbox enforce what is technically
 possible. Subagents start with a fresh context and do not launch other subagents.
