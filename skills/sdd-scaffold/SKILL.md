@@ -1,78 +1,77 @@
 ---
 name: sdd-scaffold
-description: "Create a universal SDD / Spec-Driven Development structure for Claude Code in a new or existing project: CLAUDE.md coordinator rules, subagents in .claude/agents (documenter, test-analyst, test-writer, reviewer), architecture documentation, assignments, reports, test cases, and templates. Use for requests such as create an SDD structure, set up SDD in this project, create an SDD scaffold, or initialize an SDD scaffold. Not needed for ordinary execution of an already configured SDD workflow."
+description: "Create a self-contained Spec-Driven Development scaffold for Codex: AGENTS.md coordinator rules, standalone .codex/agents/*.toml roles, specifications, assignments, reports, test cases, architecture guides and eight templates. Use when asked to initialize or migrate an SDD scaffold, not for ordinary execution of an existing workflow."
 ---
 
-# Creating an SDD structure
+# Create a Codex SDD scaffold
 
-Create a documentation scaffold from [assets/scaffold](assets/scaffold/).
-It is self-contained: the source project and its history are not required.
+Use the self-contained [payload](assets/scaffold/), not this repository's history.
 Explicit user instructions and existing target project rules take precedence.
+This skill creates the scaffold; it does not authorize product executors.
 
-## Applying the skill
-
-1. Determine the target root from the request or current working directory.
-   Read the applicable CLAUDE.md files (also AGENTS.md if present), existing
-   `.claude/agents/`, and existing documentation without accessing secrets.
-   Do not choose a stack or invent a product, architecture, or approval of
-   requirements.
-2. Preview the changes using the absolute path to this skill's directory:
+1. Identify the target root. Read applicable `AGENTS.md`, native roles and existing
+   documentation without accessing secrets. Do not invent a stack, product,
+   architecture or requirements approval. Preserve existing rules and history.
+2. Show the planned paths with the installed skill's absolute path:
 
    ```text
    python3 <skill-dir>/scripts/scaffold.py --target <project-dir> --dry-run
    ```
 
-   The generator lists paths to create, identical files, and conflicts. It does
-   not write when conflicts exist or traverse symbolic links. It never overwrites
-   existing files; running it again does not clear history.
-3. If there are no conflicts, run the same command without `--dry-run`. Creating
-   the documentation scaffold may be done directly in the main session; this does
-   not authorize direct product implementation later.
-4. If an existing CLAUDE.md, agent file, or other document differs, inspect the
-   differences first. Preserve all project rules and data. Add compatible content
-   manually within the request's scope instead of replacing entire documents:
-   for example, append the SDD sections to the existing CLAUDE.md, or keep the
-   project's CLAUDE.md and import the rules with an `@path` line. If the project
-   already has an agent with the same name but a different purpose, ask the user
-   rather than overwriting it. Refer substantive requirement conflicts to the user
-   when context does not resolve them. Routine creation of missing files needs no
-   separate confirmation. Claude Code permissions still apply; this skill does
-   not bypass them.
-5. Check the `model` and `effort` values in `.claude/agents/*.md` against the
-   environment (plan, provider such as Bedrock/Vertex, Claude Code version).
-   These are the user's preferences. Do not substitute an unavailable
-   configuration. If a combination is known to be unsupported, create a new flag
-   with an ID, source, consequences, and closure condition in
-   `docs/changelog/flags.md`, notify the user, and do not start that role. If
-   availability cannot be checked, state that limitation rather than claiming
-   support. Do not import other projects' flags or environment claims.
-6. Check local links in generated documents, preservation of existing files, and
-   absence of another project's history. Briefly report created paths, validation
-   results, and limitations. Remind the user that new subagents become available
-   after restarting Claude Code (or via `/agents`).
+   Python 3 is required (`python` may be its local executable name). The generator
+   lists create/unchanged/conflict, preflights conflicts before writes, rejects
+   symbolic links and never overwrites existing files.
+3. With no conflicts, run without `--dry-run`. Scaffold creation is authorized by
+   the scaffold request and may happen in the coordinator; it is not permission
+   for subsequent product implementation or executor launch.
+4. For existing projects, preview is only a comparison, not a migration. Obtain
+   explicit authorization for a concrete compatible merge before editing differing
+   rules, roles or docs. Preserve project requirements, custom roles, attribution,
+   reports and history. Do not delete obsolete files in the target automatically.
+   Merge compatible sections into existing `AGENTS.md`; do not rely on an
+   unsupported import mechanism. Refer unresolved substantive conflicts to the
+   user. Do not overwrite or rename an unrelated native role silently.
+5. Validate TOML and local links. Four bundled native roles and developer
+   complex/medium templates explicitly set `model` and `model_reasoning_effort`.
+   Follow the [profile catalog](assets/scaffold/docs/sdd/role-profiles.md): native
+   file values override spawn values. Verify target-client profile discovery and
+   model/effort availability separately. If unsupported or unverifiable, record
+   a flag with source, consequences and closure condition; block the affected
+   launch. Do not silently substitute or change user settings.
+6. During initialization, localize the English starter human-facing guides to
+   the conversation's initial language, unless explicitly changed by the user.
+   Preserve identifiers, paths and commands; keep universal templates and agent
+   exchange documents English. See the
+   [localization procedure](assets/scaffold/docs/sdd/README.md#localization-after-generation).
+   Report localized files and remaining gaps; the generator copies English prose,
+   it does not translate. Post-generation edits can cause conflicts on a future
+   preview: preserve them rather than overwrite them.
+7. Report created/merged paths, actual checks, model/discovery limitations and
+   language work. New native roles may need a fresh session in the target client.
+   Parsing TOML does not demonstrate discovery or live execution.
+
+## Scope and approvals
+
+The payload is `AGENTS.md`, four `.codex/agents/*.toml` roles, and
+`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. Eight templates,
+an explicit profile catalog and two developer profile examples are in `docs/sdd/`.
+Project developer specializations are created only on user instruction; creating
+one is not launch approval. Every selected stage requires explicit launch
+permission after a table of stage, role, concrete model, effort, assignment link
+and status. Users may explicitly skip stages: record gaps, never treat skips as
+passing or permission for the next stage. No nested delegation, external executor
+launch or coordinator product-implementation bypass. Documentation has its own
+launch gate after clean review or explicit skip/acceptance of limitations.
+
+Do not create a product specification just to initialize the generic scaffold.
+Do not launch test-writer to create guides, install dependencies, commit, publish,
+clear assignments or modify live personal settings. Files instruct; inherited
+Codex sandbox/permissions enforce technical boundaries.
 
 ## External providers
 
-The scaffold supports running a role on Codex or Grok through the companion
-`multi-provider-subagent` skill. Roles are created with Executor `claude`; do not
-change it, install the companion skill, or add `.mps-runs/` to `.gitignore` as part of
-scaffolding. If the user wants external executors, tell them to install that skill
-and change the Executor column in CLAUDE.md themselves. Mention that
-`.mps-runs/` should be gitignored.
-
-## Output boundaries
-
-The scaffold contains CLAUDE.md, `.claude/agents/` with documenter, test-analyst,
-test-writer, and reviewer, and docs/{architecture,specs,tasks,tests,changelog,
-commits,sdd}. Project roles are added as new subagent files using
-`docs/sdd/agent-template.md`. Eight templates and the detailed workflow are in
-docs/sdd/.
-
-The issues/flags lists initially contain only a heading and purpose description.
-Real assignments, specifications, reports, summaries, and commit messages are
-created only for current work. A template does not imply completion or approval.
-The scaffold request already authorizes its creation; a separate product
-specification is not needed for this step. Do not start test-writer just to create
-documentation. Do not install dependencies. Do not commit, publish, clear existing
-assignments, create or change `.claude/settings*.json`, or change model settings.
-Files provide instructions; Claude Code permissions enforce technical limits.
+[multi-provider-subagent](https://github.com/IvanDuvanOFF/multi-provider-subagent)
+is linked for reference. Its existing integration is not verified Codex-native.
+Exact DeepSeek v4.1/Grok 4.7 identifiers, CLI and effort support remain unverified;
+external easy developer/test-writer routes are blocked. No external commands,
+provider installation or silent fallback are authorized by scaffold creation.

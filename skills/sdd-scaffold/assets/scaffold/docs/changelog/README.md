@@ -10,3 +10,8 @@ separate files using the [report template](../sdd/report-template.md).
 Remove closed items from working lists only after preserving decisions and
 evidence in dated reports or summaries. Before a commit message, both lists
 contain only their heading and purpose description; never hide unresolved issues.
+
+Executor reports and review issues are English. Human-facing flags and summaries
+use the initial conversation language unless explicitly changed. Summarize reports
+in that language with links to originals. Record exact profiles and launch sources,
+user skips, actual checks and gaps; never infer acceptance or live execution.

@@ -4,6 +4,8 @@
 - Batch / specification and version: <ID>
 - Base: <actual hash or "no commits yet">
 - Endpoint: <working tree or existing hash>
+- Stage approvals / explicit skips and unchecked gaps: <actual sources, no invented passes>
+- Human-document language: <initial conversation language unless explicitly changed>
 - Human acceptance: <confirmation or pending>
 - Checked scope: <files; staged/unstaged/new>
 

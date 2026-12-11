@@ -6,20 +6,20 @@ A Spec-Driven Development scaffold: the main conversation agent coordinates the
 work, specialized subagents receive written assignments and save reports, and
 the user decides which stages to run, skip, or repeat.
 
-## Current status
+## What it creates
 
-The `codex` branch is exclusively for Codex. This README covers its installation,
-updates, roles and workflow.
-
-Implementation is in progress: native role files and coordinator rules are not
-complete yet. Before applying the scaffold to a project, verify that the preview
-contains the Codex layout described below. The [skill](skills/sdd-scaffold/SKILL.md)
-and [scaffold files](skills/sdd-scaffold/assets/scaffold/) are maintained in this branch.
+The [skill](skills/sdd-scaffold/SKILL.md) generates `AGENTS.md`, four standalone
+native roles in `.codex/agents/*.toml`, and the documentation structure below.
+The [payload](skills/sdd-scaffold/assets/scaffold/) includes eight templates,
+a role/complexity catalog and separate complex/medium developer profile examples.
+The generator previews changes, preserves existing files and rejects conflicts.
+Role discovery and model availability must still be checked in the target client;
+configuration validation does not demonstrate live agent execution.
 
 ## Workflow: user approval at every stage
 
 The coordinator investigates the task, prepares a specification and individual
-assignment files, checks role coverage, and presents a table with **role, model,
+assignment files, checks role coverage, and presents a table with **stage, role, concrete model,
 reasoning effort, assignment link, and launch status**. If a specialization is
 missing, it proposes a new role and waits for the user's instruction to create it.
 Creating a role does not start it.
@@ -81,6 +81,14 @@ executable tests are not invented just to fill a stage.
 | Developer, one role per specialization | Easy or repetitive | DeepSeek v4.1 or Grok 4.7 | DeepSeek: unspecified; Grok: high |
 
 Frontend, backend and other developers are separate roles created as needed.
+The [profile catalog](skills/sdd-scaffold/assets/scaffold/docs/sdd/role-profiles.md)
+and [native role template](skills/sdd-scaffold/assets/scaffold/docs/sdd/agent-template.md)
+make this explicit: complex developer profiles use Sol high; medium profiles use
+Sol medium. Native custom-file model/effort override spawn settings. A fixed-high
+role cannot become medium from a spawn override: create a separately approved
+profile with a unique native name and link the actual file in the assignment.
+Developer examples are inert until instantiated on user instruction; the bundled
+test-writer is the complex Sol medium profile.
 Before launch, the coordinator selects one concrete model instead of leaving
 “DeepSeek or Grok” unresolved. Exact external model IDs, CLI support and effort
 support still need verification. Versions and providers are never silently
@@ -100,6 +108,11 @@ when needed. Model availability depends on the environment.
 - Code identifiers, paths, commands and quoted source text are not translated.
   Reusable templates remain English. By explicit project choice, this public README
   is English with Russian and German translations.
+- The generator copies English starter guides; it does not translate them. During
+  scaffold initialization the coordinator localizes human-facing guide prose to
+  the conversation language, preserving paths, commands, native TOML and English
+  templates/agent exchange formats, and reports remaining gaps. See the
+  [procedure](skills/sdd-scaffold/assets/scaffold/docs/sdd/README.md#localization-after-generation).
 
 ## Installation with npx skills
 
@@ -144,10 +157,11 @@ Do not launch any subagents.
 
 The coordinator prepares a file plan before applying the scaffold. The expected
 layout is `AGENTS.md`, native roles in `.codex/agents/`, and
-`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. If the plan does
-not match this Codex layout, the implementation is not ready to initialize the
-project; do not apply it. The generator has a preview mode, preserves existing
-files, and stops on conflicting content.
+`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. The four registered
+roles are documenter, test-analyst, test-writer and reviewer; developer profile
+examples stay under `docs/sdd/profiles/` until explicitly instantiated. Inspect
+the preview before applying. The generator preserves existing files, rejects
+symbolic links and stops on conflicts before writing.
 
 Installing or updating a skill does not create project files or launch subagents.
 Creating the scaffold is a separate request; each subsequent stage follows the
@@ -176,7 +190,9 @@ See the [CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/com
 
 Updating the installed skill does **not** migrate existing generated project files.
 Ask the coordinator to prepare a separate update plan, compare rules and templates,
-and show conflicts before applying changes. Preserve project rules, custom roles,
+and show conflicts before applying changes. Existing-project migration requires
+explicit authorization for a compatible merge; do not automatically delete old
+target files or overwrite localized guides. Preserve project rules, custom roles,
 specifications, assignments, reports, approvals and history. No executor starts
 as a side effect of an update.
 
@@ -199,7 +215,9 @@ Companion repository:
 It provides an assignment/report approach for external CLI executors. Consult
 its own installation and update instructions. Codex-coordinator integration and
 the exact DeepSeek v4.1 / Grok 4.7 configuration still need verification here.
-Installing it does not authorize any runs.
+These easy developer/test-writer routes remain blocked until exact IDs, CLI and
+effort support are verified and explicitly configured. No invocation commands
+or silent fallback are supplied. Installing it does not authorize any runs.
 
 Before an approved external run, identify the provider and the project context
 sent to it. Do not include secrets. Verify changed files against assignment

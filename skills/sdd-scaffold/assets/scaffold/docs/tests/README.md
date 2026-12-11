@@ -9,3 +9,8 @@ This directory contains descriptive documentation only. Executable tests and
 commands depend on the project's stack, which has not yet been chosen. Save
 execution reports with actual results in docs/changelog/test-analyst/.
 Changes without code receive proportional validation.
+
+Case design follows implementation and user inspection, with analyst launch
+approval. Show cases to the user before separately approving test implementation
+and execution. Show results before review. Cases, automation requirements and
+reports are English. Explicit skips are not passes or next-stage permission.

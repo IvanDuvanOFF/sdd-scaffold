@@ -6,6 +6,8 @@
 - Confirmation: <date, exact quote, or message link>
 - Approved version: <after actual confirmation>
 - Human acceptance of the result: absent
+- Human-document language: <initial conversation language unless explicitly changed>
+- Executor launch approval: separate; absent until actual user command
 
 ## Goal and behavior
 
@@ -31,6 +33,11 @@
 
 <Assignments docs/tasks/<agent-name>/<task-id>.md, dependencies, and batch scope.
 After assignments are deleted, use permanent links to reports and the summary.>
+
+Before launch, show stage, role/profile, concrete model, effort, assignment link
+and status. Record explicit launch authorization per assignment/version. Missing
+roles need user instruction to create; stage skips record gaps and do not grant
+next-stage launch. Corrections and reruns require explicit permission.
 
 ## Acceptance and history
 

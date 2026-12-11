@@ -5,6 +5,11 @@
 - Specification / version: <path and version>
 - Test cases / AC: <IDs and links>
 
+These English requirements do not authorize execution. The user inspects cases
+before separate launch approval for test-writer and test-analyst assignments.
+Select the correct complexity/profile from the catalog; medium test-writer policy
+is unspecified and easy external routes are blocked until verified.
+
 ## Requirements
 
 <What to automate, data, preconditions, isolation, observable expectations,

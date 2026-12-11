@@ -6,21 +6,21 @@ Ein Grundgerüst für Spec-Driven Development: Ein Koordinator führt das Gespr�
 spezialisierte Subagenten bearbeiten schriftliche Aufträge und speichern Berichte.
 Der Nutzer bestimmt, welche Phasen stattfinden, entfallen oder wiederholt werden.
 
-## Aktueller Stand
+## Erzeugte Struktur
 
-Der Branch `codex` ist ausschließlich für Codex bestimmt. Diese README beschreibt
-Installation, Aktualisierung, Rollen und Arbeitsablauf dieser Version.
-
-Die Implementierung läuft: Native Rollendateien und Koordinatorregeln sind noch
-nicht vollständig umgesetzt. Prüfen Sie vor der Anwendung im Projekt, ob die
-Vorschau die unten beschriebene Codex-Struktur enthält. Der [Skill](skills/sdd-scaffold/SKILL.md)
-und die [Vorlagendateien](skills/sdd-scaffold/assets/scaffold/) werden in diesem Branch gepflegt.
+Der [Skill](skills/sdd-scaffold/SKILL.md) erzeugt `AGENTS.md`, vier eigenständige
+native Rollen unter `.codex/agents/*.toml` und die unten beschriebene Dokumentation.
+Die [Vorlagen](skills/sdd-scaffold/assets/scaffold/) enthalten acht Templates,
+einen Rollen-/Komplexitätskatalog und getrennte Entwicklerbeispiele complex/medium.
+Der Generator zeigt den Plan, erhält vorhandene Dateien und lehnt Konflikte ab.
+Rollenerkennung und Modellverfügbarkeit müssen im Zielclient geprüft werden;
+Konfigurationsprüfung belegt keine tatsächliche Agentenausführung.
 
 ## Ablauf: Nutzerfreigabe für jede Phase
 
 Der Agent im Hauptgespräch ist der Koordinator. Er untersucht die Aufgabe,
 erstellt eine Spezifikation und einzelne Auftragsdateien, prüft die verfügbaren
-Rollen und zeigt eine Tabelle mit **Rolle, Modell, Reasoning-Effort, Auftragslink
+Rollen und zeigt eine Tabelle mit **Phase, Rolle, konkretem Modell, Reasoning-Effort, Auftragslink
 und Startstatus**. Fehlt eine Spezialisierung, schlägt er eine neue Rolle vor und
 wartet auf die Anweisung, sie anzulegen. Das Anlegen einer Rolle startet sie nicht.
 
@@ -90,6 +90,15 @@ und Anbieter werden nicht stillschweigend ersetzt. Für mittelschwere Aufgaben
 des Testautors gibt es noch keine Regel; sie ist bei Bedarf zu klären.
 Die Modellverfügbarkeit hängt von der Umgebung ab.
 
+Der [Profilkatalog](skills/sdd-scaffold/assets/scaffold/docs/sdd/role-profiles.md)
+und die [native Rollenvorlage](skills/sdd-scaffold/assets/scaffold/docs/sdd/agent-template.md)
+trennen komplexe Entwicklerprofile mit Sol high von mittleren mit Sol medium.
+Modell und Effort in der nativen Datei haben Vorrang vor Spawn-Parametern. Ein
+festes high-Profil wird durch einen Spawn-Override nicht medium: Auf Anweisung
+des Nutzers ein eigenes Profil mit eindeutigem Namen anlegen und im Auftrag
+verlinken. Entwicklerbeispiele sind bis zur ausdrücklichen Erstellung inaktiv;
+der mitgelieferte test-writer ist das komplexe Sol-medium-Profil.
+
 ## Sprachregeln
 
 - Der Koordinator verwendet die Sprache, in der der Nutzer **das Gespräch begonnen
@@ -105,6 +114,11 @@ Die Modellverfügbarkeit hängt von der Umgebung ab.
 - Bezeichner im Code, Pfade, Befehle und zitierte Quelltexte werden nicht übersetzt.
   Wiederverwendbare Vorlagen bleiben Englisch. Auf ausdrücklichen Wunsch ist die
   öffentliche Haupt-README Englisch; Übersetzungen sind Russisch und Deutsch.
+- Der Generator kopiert englische Startanleitungen ohne Übersetzung. Bei der
+  Initialisierung lokalisiert der Koordinator deren nutzerbezogene Texte in die
+  Gesprächssprache, erhält Pfade, Befehle, native TOML-Dateien sowie englische
+  Templates und Austauschformate und nennt verbleibende Lücken. Siehe das
+  [Verfahren](skills/sdd-scaffold/assets/scaffold/docs/sdd/README.md#localization-after-generation).
 
 ## Installation mit npx skills
 
@@ -150,10 +164,11 @@ Starte keine Subagenten.
 
 Der Koordinator erstellt zunächst einen Dateiplan. Erwartet werden `AGENTS.md`,
 native Rollen unter `.codex/agents/` und
-`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. Weicht der Plan
-davon ab, ist die Implementierung noch nicht zur Initialisierung eines
-Codex-Projekts bereit; wenden Sie sie nicht an. Der Generator bietet eine
-Vorschau, erhält vorhandene Dateien und stoppt bei abweichenden Inhalten.
+`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. Registriert sind
+vier Rollen: documenter, test-analyst, test-writer und reviewer. Entwicklerbeispiele
+bleiben bis zur ausdrücklichen Erstellung unter `docs/sdd/profiles/` inaktiv.
+Den Plan vor der Anwendung prüfen. Der Generator erhält vorhandene Dateien,
+lehnt symbolische Links ab und stoppt bei Konflikten vor dem Schreiben.
 
 Skill-Installation und Updates erzeugen keine Projektdateien und starten keine
 Subagenten. Das Erstellen des Grundgerüsts ist ein eigener Auftrag; für jede
@@ -183,7 +198,10 @@ Siehe die [CLI-Referenz](https://github.com/vercel-labs/skills/blob/main/docs/co
 
 Ein Skill-Update überträgt Änderungen **nicht** auf bereits erzeugte Projektdateien.
 Den Koordinator um einen gesonderten Aktualisierungsplan bitten: Regeln und
-Vorlagen vergleichen und Konflikte vor Änderungen zeigen. Projektregeln, eigene
+Vorlagen vergleichen und Konflikte vor Änderungen zeigen. Für bestehende Projekte
+ist eine ausdrückliche Freigabe zur kompatiblen Zusammenführung erforderlich;
+alte Zieldateien nicht automatisch löschen oder lokalisierte Anleitungen ersetzen.
+Projektregeln, eigene
 Rollen, Spezifikationen, Aufträge, Berichte, Freigaben und Historie erhalten.
 Ein Update startet keine Ausführungsagenten.
 
@@ -206,7 +224,10 @@ Ergänzendes Repository:
 Es bietet einen Ansatz mit Auftragsdatei und Bericht für externe CLI-Agenten.
 Installation und Updates beschreibt dessen eigene Dokumentation. Die Integration
 mit einem Codex-Koordinator und die genaue DeepSeek-v4.1-/Grok-4.7-Konfiguration
-müssen hier noch geprüft werden. Die Installation erlaubt keine Ausführung.
+müssen hier noch geprüft werden. Diese externen Wege für einfache Entwickler- und
+Testaufträge bleiben bis zur Prüfung genauer IDs, CLI- und Effort-Unterstützung
+sowie ausdrücklicher Konfiguration gesperrt. Es gibt keine erfundenen Startbefehle
+oder stillen Ersatzmodelle. Die Installation erlaubt keine Ausführung.
 
 Vor einem freigegebenen externen Start den Anbieter und den übermittelten
 Projektkontext benennen. Keine Geheimnisse übergeben. Geänderte Dateien mit den

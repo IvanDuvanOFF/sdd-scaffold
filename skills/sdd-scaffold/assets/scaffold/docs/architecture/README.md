@@ -8,3 +8,7 @@ and architectural constraints. Component details belong in
 [components](components/README.md). Documenter updates the description based on
 implementation of approved changes and does not invent architecture when filling
 the scaffold.
+
+Use the initial conversation language unless explicitly changed. Documenter needs
+explicit launch approval after clean review or the user explicitly skips review
+or accepts remaining limitations. Preserve that decision without claiming clean review.

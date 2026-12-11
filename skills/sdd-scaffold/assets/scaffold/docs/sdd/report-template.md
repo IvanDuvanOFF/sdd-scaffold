@@ -1,6 +1,10 @@
 # <task-id>: <brief outcome>
 
-- Agent: <stable name>
+- Agent: <stable role/history name>
+- Stage / assignment version: <exact authorized assignment>
+- Native profile: <actual file/name, or verified external route>
+- Model / effort: <configured values; actual observed values or unavailable>
+- Launch authorization: <actual user command/source and authorized versions>
 - Time: <YYYY-MM-DDTHH:mm:ss+07:00>
 - Specification: <path>, version <n>
 - Assignment: <ID; brief contents and scope, not just a link>
@@ -13,7 +17,8 @@
 ## Checks and criteria
 
 <AC-* → evidence. Command, working directory, exit code, and result.
-Checks not run and reasons. For review: scope and limitations.>
+Checks not run and reasons; explicit user skips and unchecked gaps.
+Distinguish TOML/configuration checks from discovery and actual live execution. For review: scope and limitations.>
 
 ## Issues and decisions
 
