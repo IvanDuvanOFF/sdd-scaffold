@@ -106,97 +106,97 @@ Die Modellverfügbarkeit hängt von der Umgebung ab.
   Wiederverwendbare Vorlagen bleiben Englisch. Auf ausdrücklichen Wunsch ist die
   öffentliche Haupt-README Englisch; Übersetzungen sind Russisch und Deutsch.
 
-## Installation
+## Installation mit npx skills
 
-### Quellcode beziehen
+Benötigt werden Node.js mit npm/npx, Git und Codex. Python 3 wird später vom
+mitgelieferten Generator benötigt; zur Skill-Installation sind keine Python-Befehle nötig.
 
-Voraussetzungen sind Git, Python 3 und ein Codex-Client mit Subagenten-Unterstützung.
-Sobald der Branch `codex` im Remote-Repository verfügbar ist:
+Klonen und manuelles Kopieren sind nicht nötig.
 
-```bash
-git clone --branch codex --single-branch https://github.com/IvanDuvanOFF/sdd-scaffold.git
-cd sdd-scaffold
-```
+### Für ein Projekt
 
-Existiert der Branch nur lokal, verwenden Sie diesen Checkout. Zum Klonen von
-GitHub muss er gesondert veröffentlicht werden. Diese Anleitung veröffentlicht
-nichts. Bei privaten Repositories benötigt das Gerät Zugriff auf GitHub.
-
-### Codex-Skill installieren
-
-[Codex erkennt lokale Skills](https://learn.chatgpt.com/docs/build-skills) unter
-`~/.agents/skills/` für den Nutzer und `.agents/skills/` im Ziel-Repository.
-Aus dem Stammverzeichnis des Quell-Repositories für den aktuellen Nutzer installieren:
+Im Stammverzeichnis des Zielprojekts ausführen. Der zweite Befehl listet die
+installierten Codex-Skills auf; prüfen Sie, ob `sdd-scaffold` enthalten ist:
 
 ```bash
-python -c "import shutil; from pathlib import Path; shutil.copytree('skills/sdd-scaffold', Path.home() / '.agents/skills/sdd-scaffold')"
+npx skills add https://github.com/IvanDuvanOFF/sdd-scaffold/tree/codex --skill sdd-scaffold --agent codex
+npx skills list --agent codex
 ```
 
-Alternativ das vollständige Verzeichnis `skills/sdd-scaffold` nach
-`<target-project>/.agents/skills/sdd-scaffold` kopieren. Wählen Sie eine Ebene,
-um doppelte Installationen zu vermeiden. Der obige Befehl überschreibt kein
-vorhandenes Zielverzeichnis. Unter Windows ist `Path.home()` das Benutzerverzeichnis.
-Verwenden Sie `python3`, falls Python 3 so gestartet wird. Erscheint der Skill
-nicht, starten Sie Codex neu.
+### Für alle Projekte
 
-Diese Installation nutzt ein lokales Codex-Skill-Verzeichnis. Native Projektrollen
-liegen unter `.codex/agents/`; die Skill-Installation startet sie nicht.
-
-### Vorschau und Verwendung
-
-Im Quell-Checkout den Dateiplan anzeigen, ohne in das Zielprojekt zu schreiben:
+Diese Ebene statt der Projektinstallation wählen, wenn der Skill überall verfügbar sein soll:
 
 ```bash
-python skills/sdd-scaffold/scripts/scaffold.py --target /path/to/project --dry-run
+npx skills add https://github.com/IvanDuvanOFF/sdd-scaffold/tree/codex --skill sdd-scaffold --agent codex --global
+npx skills list --agent codex --global
 ```
 
-Das Codex-Grundgerüst muss `AGENTS.md`, `.codex/agents/` und Dokumentation enthalten.
-Prüfen Sie diese Pfade vor der Anwendung. Weicht die Vorschau davon ab, stoppen
-Sie: Dieser Checkout ist noch nicht zur Initialisierung eines Codex-Projekts bereit.
-Nach Prüfung der Struktur `--dry-run` entfernen, um fehlende Dateien anzulegen.
-Das erlaubt keinen Start von Agenten. Abweichende Inhalte gelten als Konflikt:
-Der Generator stoppt vor dem Schreiben; kompatible Änderungen werden ausdrücklich
-integriert. Symbolischen Links folgt er nicht.
+Die Projektinstallation verwendet `.agents/skills/` im Projekt, die globale
+Installation `~/.agents/skills/`. Eine Ebene wählen, um doppelte Installationen
+zu vermeiden. Eigene Änderungen vor einer Neuinstallation sichern. Für private
+Repositories muss der GitHub-Zugriff auf dem Gerät eingerichtet sein. Erscheint
+der Skill nicht in Codex, starten Sie Codex neu.
+Siehe [Skills CLI](https://github.com/vercel-labs/skills).
 
-Nach Installation des Codex-Skills `$sdd-scaffold` in Codex CLI/IDE aufrufen
-oder den Skill in der Auswahl des Clients wählen. Beispiel:
+## Verwendung
+
+In Codex CLI/IDE `$sdd-scaffold` erwähnen oder den Skill im Client auswählen:
 
 ```text
 Erstelle das Codex-SDD-Grundgerüst in diesem Projekt. Zeige zuerst den Dateiplan.
 Starte keine Subagenten.
 ```
 
-Geplant sind Koordinatorregeln in `AGENTS.md`, native Rollen unter
-`.codex/agents/` und `docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`.
-Siehe [native Codex-Rollenkonfiguration](https://learn.chatgpt.com/docs/agent-configuration/subagents).
-Anweisungen regeln das Verhalten; die Umgebung setzt technische Berechtigungen durch.
+Der Koordinator erstellt zunächst einen Dateiplan. Erwartet werden `AGENTS.md`,
+native Rollen unter `.codex/agents/` und
+`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. Weicht der Plan
+davon ab, ist die Implementierung noch nicht zur Initialisierung eines
+Codex-Projekts bereit; wenden Sie sie nicht an. Der Generator bietet eine
+Vorschau, erhält vorhandene Dateien und stoppt bei abweichenden Inhalten.
 
-## Aktualisierung und Deinstallation
+Skill-Installation und Updates erzeugen keine Projektdateien und starten keine
+Subagenten. Das Erstellen des Grundgerüsts ist ein eigener Auftrag; für jede
+weitere Phase gelten die Freigaberegeln oben.
+Siehe [native Codex-Rollen](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
-1. In einem sauberen Quell-Checkout auf `codex` den Status prüfen und aktualisieren:
+## Aktualisierung
 
-   ```bash
-   git status
-   git pull --ff-only origin codex
-   ```
+Eigene Änderungen am installierten Skill vorher prüfen und sichern.
 
-   Lokale Änderungen vorher sichern; nicht zurücksetzen, um das Update zu erzwingen.
-   Der Remote-Branch muss vorhanden sein.
-2. Änderungen lesen. Den installierten Skill **außerhalb der Skill-Suchverzeichnisse**
-   sichern, eigene Anpassungen vergleichen und die alte Installation aus ihrem
-   Verzeichnis verschieben. Danach die vollständige neue Version wie oben
-   installieren. Keine neue Version durch Überschreiben in die alte kopieren.
-3. Die installierte Version prüfen. Erkennt Codex die Änderung nicht, neu starten.
-   Ein Skill-Update aktualisiert keine bereits erzeugten Projektdateien.
-4. Für ein bestehendes Projekt `--dry-run` aus dem aktualisierten Quellcode starten,
-   Konflikte prüfen und kompatible Änderungen an Regeln und Vorlagen integrieren.
-   Projektregeln, eigene Rollen, Spezifikationen, Berichte, Freigaben und Historie
-   bleiben erhalten. Ein erneuter Generatorlauf ist keine automatische Migration
-   und überschreibt keine alten Dateien.
+Bei einer **Projektinstallation** im Stammverzeichnis dieses Projekts ausführen:
 
-Zur Deinstallation eines manuell kopierten Skills nur dessen Installationsverzeichnis
-auf der gewählten Ebene entfernen. Erzeugte Projektdateien bleiben unabhängig
-bestehen. Ihre Entfernung oder Migration ist eine gesonderte Aktion.
+```bash
+npx skills update sdd-scaffold --project
+```
+
+Bei einer **globalen Installation**:
+
+```bash
+npx skills update sdd-scaffold --global
+```
+
+Diese Befehle aktualisieren nur den benannten Skill auf der gewählten Ebene aus
+der gespeicherten Quelle. Das Ergebnis mit dem passenden `npx skills list`-Befehl
+aus dem Installationsabschnitt prüfen. Codex bei Bedarf neu starten.
+Siehe die [CLI-Referenz](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+
+Ein Skill-Update überträgt Änderungen **nicht** auf bereits erzeugte Projektdateien.
+Den Koordinator um einen gesonderten Aktualisierungsplan bitten: Regeln und
+Vorlagen vergleichen und Konflikte vor Änderungen zeigen. Projektregeln, eigene
+Rollen, Spezifikationen, Aufträge, Berichte, Freigaben und Historie erhalten.
+Ein Update startet keine Ausführungsagenten.
+
+## Deinstallation
+
+Für die Projektebene im Projektstamm ausführen:
+
+```bash
+npx skills remove sdd-scaffold --agent codex
+```
+
+Für die globale Ebene `--global` ergänzen. Erzeugte Projektdateien bleiben
+bestehen; ihre Entfernung oder Migration ist eine gesonderte Aktion.
 
 ## Externe Ausführungsagenten
 

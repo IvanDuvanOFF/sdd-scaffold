@@ -101,95 +101,95 @@ when needed. Model availability depends on the environment.
   Reusable templates remain English. By explicit project choice, this public README
   is English with Russian and German translations.
 
-## Installation
+## Installation with npx skills
 
-### Get the source
+You need Node.js with npm/npx, Git and Codex. Python 3 is needed later by the
+bundled scaffold generator; installing the skill does not require Python commands.
 
-Requires Git, Python 3 and a Codex client with subagent support.
-Once the `codex` branch is available on the remote:
+No clone or manual copying is needed.
 
-```bash
-git clone --branch codex --single-branch https://github.com/IvanDuvanOFF/sdd-scaffold.git
-cd sdd-scaffold
-```
+### For one project
 
-If the branch exists only locally, use that checkout; remote cloning requires
-publishing it separately. These instructions do not publish anything.
-Private repositories require GitHub access on the installation device.
-
-### Install the Codex skill
-
-[Codex discovers local skills](https://learn.chatgpt.com/docs/build-skills) in
-`~/.agents/skills/` for the user and `.agents/skills/` in a target repository.
-From the source repository root, install for the current user:
+Run from the root of your target project. The second command lists installed
+Codex skills so you can confirm that `sdd-scaffold` is present:
 
 ```bash
-python -c "import shutil; from pathlib import Path; shutil.copytree('skills/sdd-scaffold', Path.home() / '.agents/skills/sdd-scaffold')"
+npx skills add https://github.com/IvanDuvanOFF/sdd-scaffold/tree/codex --skill sdd-scaffold --agent codex
+npx skills list --agent codex
 ```
 
-For one project, copy the complete `skills/sdd-scaffold` directory to
-`<target-project>/.agents/skills/sdd-scaffold` instead. Choose one installation
-scope to avoid duplicates. The command above refuses to overwrite an existing
-destination. On Windows, `Path.home()` is the user home directory. Use `python3`
-if that is your Python 3 command. If the skill does not appear, restart Codex.
+### For all projects
 
-This installation uses a local Codex skill directory. Native project roles belong
-in `.codex/agents/`; installing the skill does not start them.
-
-### Preview and use
-
-From the source checkout, preview the files without writing to the target project:
+Choose this scope instead if the skill should be available across your projects:
 
 ```bash
-python skills/sdd-scaffold/scripts/scaffold.py --target /path/to/project --dry-run
+npx skills add https://github.com/IvanDuvanOFF/sdd-scaffold/tree/codex --skill sdd-scaffold --agent codex --global
+npx skills list --agent codex --global
 ```
 
-The Codex scaffold must include `AGENTS.md`, `.codex/agents/` and documentation.
-Check that these paths are present before applying it. If the preview does not
-match this layout, stop: that checkout is not ready to initialize a Codex project.
-Once the layout is verified, remove `--dry-run` to create missing files; this
-does not authorize executor runs. Different existing content is a conflict:
-the generator stops before writing, and compatible changes must be merged
-explicitly. It does not follow symlinks.
+Project scope uses `.agents/skills/` in the project; global scope uses
+`~/.agents/skills/`. Choose one scope to avoid duplicates. Existing local changes
+should be backed up before reinstalling. Private repositories require GitHub
+access configured on the device. If the skill is missing from Codex, restart it.
+See the [Skills CLI](https://github.com/vercel-labs/skills).
 
-After installing the Codex skill, invoke `$sdd-scaffold` in Codex CLI/IDE or
-select it in your client's skill picker. For example:
+## Using the skill
+
+In Codex CLI/IDE, mention `$sdd-scaffold` or select it in the client's skill picker:
 
 ```text
 Create the Codex SDD scaffold in this project. Show the planned files first.
 Do not launch any subagents.
 ```
 
-The target layout contains coordinator rules in `AGENTS.md`, native roles in
-`.codex/agents/` and `docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`.
-See [native Codex role configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents).
-Instructions govern behavior; the environment enforces actual permissions.
+The coordinator prepares a file plan before applying the scaffold. The expected
+layout is `AGENTS.md`, native roles in `.codex/agents/`, and
+`docs/{architecture,specs,tasks,tests,changelog,commits,sdd}`. If the plan does
+not match this Codex layout, the implementation is not ready to initialize the
+project; do not apply it. The generator has a preview mode, preserves existing
+files, and stops on conflicting content.
 
-## Updates and removal
+Installing or updating a skill does not create project files or launch subagents.
+Creating the scaffold is a separate request; each subsequent stage follows the
+user approval rules above. See [native Codex roles](https://learn.chatgpt.com/docs/agent-configuration/subagents).
 
-1. In a clean source checkout on `codex`, inspect the status and update:
+## Updating
 
-   ```bash
-   git status
-   git pull --ff-only origin codex
-   ```
+Before updating, inspect and back up any changes made to the installed skill.
 
-   Preserve local edits first; do not reset them to force an update. The remote
-   branch must exist.
-2. Read the changes. Back up the installed skill **outside skill discovery
-   directories**, compare local customizations, and move the old installation out.
-   Copy the complete new version using the installation procedure. Do not overlay
-   a release onto an old directory by overwriting files.
-3. Check the installed version. If Codex does not pick up the change, restart it.
-   Updating a skill does not update generated projects.
-4. For an existing generated project, run `--dry-run` from the updated source,
-   inspect conflicts, and merge compatible rule/template changes. Preserve project
-   rules, custom roles, specifications, reports, approvals and history. Re-running
-   the generator is not an automatic migration or a way to overwrite old files.
+For a **project installation**, run from that project's root:
 
-To uninstall a manually copied skill, remove only its installation directory
-from the chosen scope. Generated project files are independent and remain in
-place; removing or migrating them is a separate action.
+```bash
+npx skills update sdd-scaffold --project
+```
+
+For a **global installation**:
+
+```bash
+npx skills update sdd-scaffold --global
+```
+
+These commands update only the named skill in the selected scope from its
+recorded source. Confirm the result with the matching `npx skills list` command
+from the installation section. Restart Codex if necessary.
+See the [CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+
+Updating the installed skill does **not** migrate existing generated project files.
+Ask the coordinator to prepare a separate update plan, compare rules and templates,
+and show conflicts before applying changes. Preserve project rules, custom roles,
+specifications, assignments, reports, approvals and history. No executor starts
+as a side effect of an update.
+
+## Removal
+
+For the project scope, run from the project root:
+
+```bash
+npx skills remove sdd-scaffold --agent codex
+```
+
+For the global scope, add `--global` to that command. Generated project files
+remain in place; removing or migrating them is a separate action.
 
 ## External executors
 
